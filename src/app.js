@@ -1,13 +1,16 @@
 const express = require("express");
 const hbs = require("hbs");
 const path = require("path");
-const weatherData = require("../utils/weatherData"); // Your updated fetch-based module
+const weatherData = require("../utils/weatherData"); 
+const dotenv = require("dotenv");
+
+dotenv.config();
 
 const port = process.env.PORT || 3000; 
 const app = express();
 
 const publicPath = path.join(__dirname,"../public");
-const viewsPath = path.join(__dirname,"../templetes/views"); // Note: usually spelled 'templates'
+const viewsPath = path.join(__dirname,"../templetes/views"); 
 const partialsPath = path.join(__dirname,"../templetes/partials");
 
 app.set("view engine", "hbs");
@@ -19,7 +22,7 @@ app.get("/", (req, res) => {
     res.render("index", { title: "Weather App" }); 
 });
 
-// CHANGED: Added 'async' and 'try/catch'
+
 app.get("/weather", async (req, res) => {
     const address = req.query.address;
 
@@ -28,7 +31,7 @@ app.get("/weather", async (req, res) => {
     }
 
     try {
-        // Now we await the promise instead of passing a callback
+      
         const data = await weatherData(address);
         res.send(data);
     } catch (error) {
